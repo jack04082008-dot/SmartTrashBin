@@ -61,3 +61,42 @@ def save_data(distance, waiting, status):
         # 如果檔案無法寫入，顯示錯誤並讓程式繼續執行
         print(f"資料儲存失敗：{error}")
         return False
+    
+def load_data():
+    """讀取 CSV 檔案中的所有歷史測量資料。"""
+
+    # 建立空串列，儲存所有歷史紀錄
+    records = []
+
+    try:
+        # 如果尚未產生 CSV，直接回傳空串列
+        if not CSV_FILE.exists():
+            return records
+
+        # 以讀取模式開啟 CSV 檔案
+        with open(CSV_FILE, "r", encoding="utf-8-sig", newline="") as file:
+
+            # 將每一列資料依照欄位名稱轉換成字典
+            reader = csv.DictReader(file)
+
+            # 逐筆讀取歷史資料
+            for row in reader:
+                try:
+                    # CSV 讀取後預設為字串，因此轉換成浮點數
+                    row["剩餘高度(cm)"] = float(row["剩餘高度(cm)"])
+
+                    # 將文字 True、False 轉換成布林值
+                    row["等待清運"] = row["等待清運"] == "True"
+
+                    # 將整理完成的字典加入串列
+                    records.append(row)
+
+                except (ValueError, KeyError, TypeError):
+                    # 跳過格式錯誤的資料
+                    continue
+
+    except (OSError, csv.Error, UnicodeError) as error:
+        print(f"資料讀取失敗：{error}")
+
+    # 回傳所有成功讀取的歷史紀錄
+    return records
