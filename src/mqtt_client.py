@@ -1,3 +1,6 @@
+# 從自己建立的 storage 模組匯入資料儲存函式
+from storage import save_data
+
 # 匯入 os 模組，用來取得環境變數
 import os
 
@@ -96,7 +99,10 @@ def on_message(client, userdata, msg):
 
         # 使用 f-string 將距離和狀態整合成一行輸出
         # .1f 表示距離顯示到小數點後一位
-        print(f"剩餘高度：{distance:.1f} cm｜狀態：{status}")
+        print(f"剩餘高度：{distance:.1f} cm|狀態:{status}")
+        
+        #將每次收到的測量資料自動儲存至 CSV
+        save_data(distance, waiting, status)
 
     # 捕捉資料處理過程中可能發生的錯誤
     # ValueError：JSON 格式錯誤或數值轉換失敗
