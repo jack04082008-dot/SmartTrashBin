@@ -1,0 +1,16 @@
+# Python 虛擬環境
+.venv/
+
+# Python 暫存檔
+__pycache__/
+*.pyc
+
+# Wi-Fi 和 MQTT 帳號密碼
+wifi_config.py
+.env
+
+# 執行時產生的資料
+data/*.csv
+
+# VS Code 設定
+.vscode/
